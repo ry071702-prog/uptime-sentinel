@@ -8,7 +8,10 @@ claude-code-finder	https://claude-code-finder.pages.dev	逆引き辞典	~/claude
 # 2026-10-29 期待文字列を戻した  ランナーでだけ見つからなかったのは check.sh の判定 (pipefail 下の printf | grep -q) が原因だった  キャッシュではない (104c7ad・e93dece の見立ては誤り)
 # 2026-10-29 終了 (もう使わない  firebase hosting:disable --site meets-mockup)  再開時に行頭の # を外す
 #meets-mockup	https://meets-mockup.web.app	MeetS Mockups	ca-sites/design-mockups (Firebase Hosting)
-splitmate	https://splitmate.vercel.app	-	~/splitmate (Vercel)
+# 2026-12-23 ルートが /login へ 307 するようになり、11-30 から誤検知が続いていた (Issue #1)
+#   サイト自体は生きているので、監視先をログイン画面にして期待文字列で中身まで見る
+#   check.sh は 200 以外を落ちたと見なす方針のまま (-L でリダイレクトを追うと本当の障害も通る)
+splitmate	https://splitmate.vercel.app/login	Splitmate	~/splitmate (Vercel)
 info-collector	https://info-collector-a5y.pages.dev	情報収集	~/情報収集 (Cloudflare Pages)
 claude-dex	https://ry071702-prog.github.io/claude-dex/	claude-dex	~/claude-dex (GitHub Pages)
 tokyo-rail-comfort	https://tokyo-rail-comfort.vercel.app	東京レイルコンフォート	~/tokyo-rail-comfort (Vercel)
